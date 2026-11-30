@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Regletes · Step Quiz</title>
+    <meta name="description" content="Fraccions amb regletes de l’1 al 10.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tokens.css?v=f28fc20c">
+    <link rel="stylesheet" href="css/peces.css?v=1bf4f240">
+    <link rel="stylesheet" href="css/web.css?v=cb77d75a">
+</head>
+<body>
+    <header class="capcalera">
+        <a class="marca" href="index.html">Peces</a>
+        <nav class="menu" aria-label="Seccions">
+            <a href="tangram.html">Tangram</a>
+            <a href="poliominos.html">Poliòminos</a>
+            <a href="regletes.html" aria-current="page">Regletes</a>
+            <a href="taula.html">Taula lliure</a>
+        </nav>
+    </header>
+
+    <nav id="reptes" class="reptes" aria-label="Reptes"></nav>
+
+    <main class="principal">
+        <section class="zona-tauler" aria-label="Taulell">
+            <svg id="taulell" class="taulell" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Barra i regletes"></svg>
+        </section>
+        <section class="zona-panell" aria-labelledby="titol-repte">
+            <h1 id="titol-repte">Regletes</h1>
+            <p id="enunciat" class="enunciat"></p>
+            <div id="pregunta" hidden>
+            <form id="form-pregunta" class="pregunta">
+                <label for="resposta" id="pregunta-text"></label>
+                <div class="fila">
+                    <input id="resposta" type="text" inputmode="text" autocomplete="off" size="6">
+                    <button type="submit" id="comprova">Comprova</button>
+                </div>
+            </form>
+            </div>
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+            <div class="accions">
+                <button type="button" id="desfes">Desfés</button>
+                <button type="button" id="refes">Refés</button>
+                <button type="button" id="reinicia">Torna a començar</button>
+                <button type="button" id="seguent" class="primari" hidden>Repte següent</button>
+            </div>
+            <h2 class="sub" id="titol-llegenda">Llargada de cada color:</h2>
+            <ul id="llegenda" class="llegenda" aria-labelledby="titol-llegenda"></ul>
+            <p id="ajuda" class="ajuda"></p>
+        </section>
+    </main>
+
+    <footer class="peu">
+        <p>Material de Step Quiz · contingut CC BY-NC-SA 4.0, codi MIT. Funciona sense connexió: no s’envia res enlloc.</p>
+    </footer>
+
+    <script src="js/motor/peces.js?v=5b93147d"></script>
+    <script src="js/motor/tangram.js?v=dd9d750c"></script>
+    <script src="js/motor/regletes.js?v=0f2cc8fb"></script>
+    <script src="js/ui/textos.js?v=56fac362"></script>
+    <script src="js/ui/comu.js?v=59f3a903"></script>
+    <script src="js/ui/peces-svg.js?v=7b03eced"></script>
+    <script src="js/ui/regletes.js?v=d8c1494f"></script>
+</body>
+</html>

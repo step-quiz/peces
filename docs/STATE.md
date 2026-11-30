@@ -6,7 +6,7 @@ Agent memory. English. Update on every change.
 | Lot | Content | State |
 |---|---|---|
 | 1 | Web bootstrap, free table (G2), galleries (G4), tangram T1–T3, polyominoes P1 | **done 2026-11-30** |
-| 2 | Rods and fractions (R1): rods 1–10, fraction wall; never the trademark name | pending |
+| 2 | Rods and fractions (R1): rods 1–10, fraction wall; never the trademark name | **done 2026-11-30** |
 | 3 | Algebra tiles: multiply/factorise with an x slider (A1), completing the square (A3) | pending |
 | last | T4: the 13 convex tangram polygons (gallery). The 13 lattice polygons are already known: enumerate convex area-16 polygons with 0/45/90° edges and keep those `resol()` solves — exactly 13 (Wang & Hsiung). Needs congruence up to 45° rotations | pending |
 
@@ -21,6 +21,15 @@ exists in `step-quiz/operacions` (`step-quiz.net/area-perimetre.html`); the user
 - F5 changed from "half with 3 pieces" (impossible) to "half with the five small pieces".
 - Bug found by the random test: convex hull lost a corner with 1e-12 duplicate vertices → rounding + dedupe.
 - Browser-checked with Playwright (CSP served): see the PR description for what was exercised.
+
+## 2026-11-30 — lot 2
+- `regletes.html`, `js/motor/regletes.js`, `js/ui/regletes.js`, `tests/regletes.test.js`; «+ Regletes» in the free table;
+  menu link on every page; landing card.
+- The random test found that a rod glued right after the bar was ignored (centroid outside): now it counts and the
+  row overflows.
+- axe found `aria-label` on a fixed piece without role (shared `peces-svg.js` labels fixed pieces but gives them no
+  role). Worked around here by drawing the bar as background. **Not fixed in commons** (no web uses fixed pieces yet);
+  fix there (role="img" for `.fixa`) before any web uses `fixa: true`.
 
 ## Ideas not done
 - Show one solution, named figurative silhouettes (design them with the solver), more fraction challenges.

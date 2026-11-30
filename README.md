@@ -1,6 +1,6 @@
 # Peces
 
-Matemàtiques amb peces que es mouen, es giren i encaixen, per a l'ESO: **tangram** (siluetes, fraccions i quadrats), **poliòminos** (troba'ls tots) i una **taula lliure** per jugar o projectar a classe. Fet amb el motor de peces comú de step-quiz-commons, sense incrustar cap eina de fora.
+Matemàtiques amb peces que es mouen, es giren i encaixen, per a l'ESO: **tangram** (siluetes, fraccions i quadrats), **poliòminos** (troba'ls tots), **regletes** (fraccions) i una **taula lliure** per jugar o projectar a classe. Fet amb el motor de peces comú de step-quiz-commons, sense incrustar cap eina de fora.
 
 Web: https://peces.step-quiz.net
 
@@ -45,25 +45,38 @@ Formes de quadrets units pels costats. L'alumne marca quadrets en una quadrícul
 | P4 · Tetròminos | 4 | 5 |
 | P5 · Pentòminos | 5 | 12 |
 
+## Regletes (`regletes.html`)
+
+Regletes de llargada 1 a 10, cadascuna del seu color (la llegenda és al panell). A baix hi ha una barra fixa; cada fila de sobre s'ha d'omplir amb regletes iguals de punta a punta (si una regleta es passa de la barra o en queda un forat, no compta). Algunes files demanen una llargada concreta i d'altres, quantes regletes iguals. Després, si el repte ho demana, l'alumne escriu una fracció; a R4 i R5 amb el denominador que demana (desens, sisens). El primer repte és obert i cada repte fet obre el següent. No s'hi fa servir cap nom de marca: són «regletes».
+
+| Repte | Barra | Files |
+|---|---|---|
+| R1 · La meitat | 10 | dues regletes iguals |
+| R2 · Un terç | 9 | regletes de 3; pregunta: 1/3 |
+| R3 · Quarts | 8 | quatre regletes iguals; pregunta: 1/4 |
+| R4 · Cinquens i desens | 10 | regletes de 2 i d'1; pregunta: 1/5 = 2/10 |
+| R5 · El mur del 12 | 12 | meitats, terços, quarts i sisens; pregunta: 2/3 = 4/6 |
+
 ## Taula lliure (`taula.html`)
 
-Sense reptes ni veredicte: afegir un tangram o els 12 pentòminos, girar, reflectir, duplicar i treure la peça triada, desfer i refer, buidar la taula (dos clics), baixar-la en un fitxer i tornar-la a obrir. La primera vegada s'obre amb un tangram.
+Sense reptes ni veredicte: afegir un tangram, els 12 pentòminos o les regletes de l'1 al 10, girar, reflectir, duplicar i treure la peça triada, desfer i refer, buidar la taula (dos clics), baixar-la en un fitxer i tornar-la a obrir. La primera vegada s'obre amb un tangram.
 
 ## Desar
 
-Tot es desa en aquest navegador (`localStorage`, no surt de l'ordinador): `peces:v1:fets` (reptes del tangram fets), `peces:v1:tangram` (on són les peces de cada repte), `peces:v1:actual` (el darrer repte obert), `peces:v1:poliominos` (les col·leccions), `peces:v1:taula` (la taula lliure) i `peces:v1:gest` (la mà que ensenya el gest surt una sola vegada).
+Tot es desa en aquest navegador (`localStorage`, no surt de l'ordinador): `peces:v1:fets` (reptes fets, del tangram i de les regletes), `peces:v1:tangram` (on són les peces de cada repte), `peces:v1:actual` (el darrer repte del tangram obert), `peces:v1:regletes` (on són les regletes de cada repte), `peces:v1:actualregletes` (el darrer repte de regletes), `peces:v1:poliominos` (les col·leccions), `peces:v1:taula` (la taula lliure) i `peces:v1:gest` (la mà que ensenya el gest surt una sola vegada).
 
 ## Fitxers
 
 | Fitxer | Què fa |
 |---|---|
-| `index.html`, `tangram.html`, `poliominos.html`, `taula.html` | Les pàgines |
+| `index.html`, `tangram.html`, `poliominos.html`, `regletes.html`, `taula.html` | Les pàgines |
 | `js/motor/peces.js`, `js/ui/peces-svg.js`, `js/ui/gest.js`, `css/peces.css` | El motor de peces, el taulell, la mà del gest i el seu estil (fitxers comuns de step-quiz-commons: no s'editen aquí) |
 | `js/motor/tangram.js` | Els reptes del tangram, el taulell de cada repte, la comprovació del quadrat i les fraccions |
 | `js/motor/poliominos.js` | Forma canònica, connexió, quants n'hi ha |
+| `js/motor/regletes.js` | Els reptes de regletes, el taulell, la comprovació de cada fila i de la fracció |
 | `js/ui/textos.js` | Tots els textos que veu l'alumne |
 | `js/ui/comu.js` | Desar i llegir, missatges |
-| `js/ui/tangram.js`, `js/ui/poliominos.js`, `js/ui/taula.js` | Els controladors de cada pàgina |
+| `js/ui/tangram.js`, `js/ui/poliominos.js`, `js/ui/regletes.js`, `js/ui/taula.js` | Els controladors de cada pàgina |
 | `css/tokens.css`, `css/web.css` | Colors (clar i fosc) i estils |
 | `tools/resol-tangram.js` | Resol siluetes de tangram (per als tests i per dissenyar-ne de noves) |
 
@@ -77,7 +90,7 @@ Des de l'arrel del repositori (només cal Node i Python 3):
 node tests/run-all.js
 ```
 
-`tests/tangram.test.js` (cada silueta i fracció té solució i el web la reconeix; quadrats d'1 a 7 peces, que han d'aguantar 300 moviments a l'atzar; amb 6 no se'n pot fer cap), `tests/poliominos.test.js` (1, 1, 2, 5, 12 i 35 formes; la forma canònica no canvia en 300 casos a l'atzar), `tests/repo.test.js`, `tools/versio.py` (els `?v=`) i `tests/docs_vs_codi.py` (aquest README quadra amb el codi).
+`tests/tangram.test.js` (cada silueta i fracció té solució i el web la reconeix; quadrats d'1 a 7 peces, que han d'aguantar 300 moviments a l'atzar; amb 6 no se'n pot fer cap), `tests/poliominos.test.js` (1, 1, 2, 5, 12 i 35 formes; la forma canònica no canvia en 300 casos a l'atzar), `tests/regletes.test.js` (cada repte es pot fer amb les regletes del magatzem; forats, regletes desiguals o que es passen no compten; 300 files a l'atzar), `tests/repo.test.js`, `tools/versio.py` (els `?v=`) i `tests/docs_vs_codi.py` (aquest README quadra amb el codi).
 
 Si canvies un CSS o un JS: `python3 tools/versio.py`.
 

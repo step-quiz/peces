@@ -16,6 +16,7 @@ Static web (`peces.step-quiz.net`): manipulable pieces for ESO maths, built on t
 | `index.html` | — | Landing: three cards |
 | `tangram.html` | `js/ui/tangram.js` | 20 challenges in 3 groups (T1 silhouettes S1–S8, T2 fractions F1–F5, T3 squares Q1–Q7) |
 | `poliominos.html` | `js/ui/poliominos.js` | P1: collections of 3-, 4-, 5-ominoes (2, 5, 12) |
+| `regletes.html` | `js/ui/regletes.js` | R1: 5 rod challenges (fractions, fraction wall) |
 | `taula.html` | `js/ui/taula.js` | G2 free table (no verdict) |
 
 ## Tangram model (`js/motor/tangram.js`, pure, depends on `Peces`)
@@ -43,8 +44,21 @@ n, found)` → `buit|mida|solt|repetit|nou`; `tots(n)` generates free polyominoe
 lists (canonical, size n, connected, unique, ≤ count). UI: 6×6 grid of `role=checkbox` rects with roving tabindex
 (arrows + Enter/Space); gallery `<ul>` of slots; outlines drawn with `Peces.FORMES.poliomino`.
 
+## Rods (`js/motor/regletes.js`, pure, depends on `Peces`)
+- Rod n = rectangle n×1, class `r1…r10` (colour tokens `--r1…--r10`); never the trademark name.
+- Challenge `{id, ref, files: [{mida}|{quantes}], magatzem: [lengths], resposta, denominador?}`. The reference bar
+  (0..ref × 0..1) is drawn in `fons`, **not a piece** (a fixed piece gets an `aria-label` without role from the shared
+  view: axe violation). Row k = y ∈ [k+1, k+2]. `deLaFila`: rods with centroid in the row band and `x0 < ref + 0.5`
+  (a rod glued right after the bar makes the row overflow; storage starts at ref + 1).
+- `fila()` → `buida|feta|no`: sorted by x, contiguous from 0, all the same length, ends at ref, y0 exact, then `mida`
+  or `quantes`. `feta()` = every row. `respon(r, f)`: equivalent fraction; with `denominador`, that denominator only.
+- Board: `xarxa: 1`, `gir: 180` (a tap does nothing visible), no mirror. Storage packed longest first.
+- R1 ref 10 two equal; R2 ref 9 threes (1/3); R3 ref 8 four equal (1/4); R4 ref 10 twos + ones (2/10); R5 ref 12 wall
+  6/4/3/2 (4/6). Chain: sequential. Storage keys `peces:v1:regletes`, `peces:v1:actualregletes`; done ids in
+  `peces:v1:fets` (shared with the tangram; each page filters its own ids).
+
 ## Free table (`js/ui/taula.js`)
-Board 24×14, grid 1, `gir: 45`, mirror. Add tangram / 12 pentominoes (first free spot, top-left scan), rotate,
+Board 24×14, grid 1, `gir: 45`, mirror. Add tangram / 12 pentominoes / rods 10…1 (first free spot, top-left scan), rotate,
 mirror, duplicate, remove (last focused piece), undo/redo, clear (two clicks), download JSON (`Peces.serialitza`,
 Blob + `a[download]`), open file (≤ 500 kB, `Peces.llegeix`, clamped to the board). Max 120 pieces. First visit opens
 with one tangram.
@@ -55,5 +69,5 @@ with one tangram.
 All reads in try/catch and validated.
 
 ## Tests (`node tests/run-all.js`)
-`tests/tangram.test.js`, `tests/poliominos.test.js`, `tests/repo.test.js`, `tools/versio.py --comprova`,
+`tests/tangram.test.js`, `tests/poliominos.test.js`, `tests/regletes.test.js`, `tests/repo.test.js`, `tools/versio.py --comprova`,
 `tests/docs_vs_codi.py`. Browser checks are manual (Playwright with the CSP served from `_headers`); see `docs/STATE.md`.

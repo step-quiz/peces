@@ -406,3 +406,92 @@ input[type='file']:focus-visible + .boto-fitxer,
     color: var(--text-suau);
     font-size: 0.85em;
 }
+
+/* ── Regletes ──────────────────────────────────────────────────────────── */
+/* Un color per a cada llargada (1 a 10); la barra de referència, a part. */
+.peca.r1,
+.mostra.r1 {
+    fill: var(--r1);
+    background: var(--r1);
+}
+.peca.r2,
+.mostra.r2 {
+    fill: var(--r2);
+    background: var(--r2);
+}
+.peca.r3,
+.mostra.r3 {
+    fill: var(--r3);
+    background: var(--r3);
+}
+.peca.r4,
+.mostra.r4 {
+    fill: var(--r4);
+    background: var(--r4);
+}
+.peca.r5,
+.mostra.r5 {
+    fill: var(--r5);
+    background: var(--r5);
+}
+.peca.r6,
+.mostra.r6 {
+    fill: var(--r6);
+    background: var(--r6);
+}
+.peca.r7,
+.mostra.r7 {
+    fill: var(--r7);
+    background: var(--r7);
+}
+.peca.r8,
+.mostra.r8 {
+    fill: var(--r8);
+    background: var(--r8);
+}
+.peca.r9,
+.mostra.r9 {
+    fill: var(--r9);
+    background: var(--r9);
+}
+.peca.r10,
+.mostra.r10 {
+    fill: var(--r10);
+    background: var(--r10);
+}
+.peca.r1 {
+    stroke: var(--t-silueta);
+}
+.barra {
+    fill: var(--t-silueta);
+    fill-opacity: 0.55;
+    stroke: var(--t-silueta);
+    stroke-width: 1.5px;
+}
+.fila-buida {
+    fill: none;
+    stroke: var(--t-zona);
+    stroke-width: 2px;
+    stroke-dasharray: 6 5;
+}
+.llegenda {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-variant-numeric: tabular-nums;
+}
+.llegenda li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.mostra {
+    display: inline-block;
+    width: 22px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1px solid var(--vora-panell);
+}

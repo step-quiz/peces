@@ -52,6 +52,17 @@ for p, n in (('P3', '3'), ('P4', '4'), ('P5', '5')):
     comprova(re.search(rf'^\| {p} · {re.escape(nom)} \| {n} \| {quants[n]} \|', readme, re.M),
              f'README.md: falta la fila «| {p} · {nom} | {n} | {quants[n]} |»')
 
+# 3b. Regletes
+mr = llegeix('js/motor/regletes.js')
+ids = re.findall(r"id: '(R\d+)',\s*ref: (\d+)", mr)
+comprova(len(ids) == 5, f'js/motor/regletes.js hauria de tenir 5 reptes, en té {len(ids)}')
+for rid, ref in ids:
+    nom = re.search(rf"{rid}: \{{\s*nom: '([^']+)'", textos).group(1)
+    comprova(re.search(rf'^\| {rid} · {re.escape(nom)} \| {ref} \|', readme, re.M),
+             f'README.md: falta la fila «| {rid} · {nom} | {ref} |» (barra de {ref})')
+comprova('k < 300' in llegeix('tests/regletes.test.js') and '300 files' in readme,
+         'README.md i tests/regletes.test.js: 300 files a l’atzar')
+
 # 4. Claus de localStorage
 for clau in re.findall(r"'(peces:v1:[a-z]+)'", llegeix('js/ui/comu.js')):
     comprova(f'`{clau}`' in readme, f'README.md no cita la clau `{clau}` de js/ui/comu.js')
