@@ -11,7 +11,7 @@ Agent memory. English. Update on every change.
 | last | T4: the 13 convex tangram polygons (gallery). The 13 lattice polygons are already known: enumerate convex area-16 polygons with 0/45/90° edges and keep those `resol()` solves — exactly 13 (Wang & Hsiung). Needs congruence up to 45° rotations | **done 2026-11-30** |
 
 Rejected: G3 printable sheets, P3 cube nets, P4 pentomino rectangles, R2, R3, A2. P2 (area & perimeter) dropped: it
-exists in `step-quiz/operacions` (`step-quiz.net/area-perimetre.html`); the user may want a plain link (not asked yet).
+exists in `step-quiz/operacions` (`step-quiz.net/area-perimetre.html`); a plain link to it is in `poliominos.html` (user asked, 2026-11-30).
 
 ## 2026-11-30 — lot 1
 - Repo created by the user, Cloudflare Pages at `peces.step-quiz.net`. Delivery: branch `claude/brave-gates-auc33p`,

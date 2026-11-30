@@ -543,3 +543,11 @@ input[type='file']:focus-visible + .boto-fitxer,
     stroke-width: 2px;
     stroke-linejoin: round;
 }
+
+/* ── Enllaços a altres activitats ──────────────────────────────────────── */
+.enllac {
+    margin: 14px 0 0;
+}
+.enllac a {
+    color: var(--primari-fosc);
+}
