@@ -46,6 +46,8 @@ Formes de quadrets units pels costats. L'alumne marca quadrets en una quadrícul
 | P4 · Tetròminos | 4 | 5 |
 | P5 · Pentòminos | 5 | 12 |
 
+Sota la col·lecció hi ha un enllaç a l'activitat d'àrea i perímetre que ja hi ha a Step Quiz (https://step-quiz.net/area-perimetre.html, repositori `step-quiz/operacions`): per això aquí no es repeteix (decisió P2).
+
 ## Regletes (`regletes.html`)
 
 Regletes de llargada 1 a 10, cadascuna del seu color (la llegenda és al panell). A baix hi ha una barra fixa; cada fila de sobre s'ha d'omplir amb regletes iguals de punta a punta (si una regleta es passa de la barra o en queda un forat, no compta). Algunes files demanen una llargada concreta i d'altres, quantes regletes iguals. Després, si el repte ho demana, l'alumne escriu una fracció; a R4 i R5 amb el denominador que demana (desens, sisens). El primer repte és obert i cada repte fet obre el següent. No s'hi fa servir cap nom de marca: són «regletes».
