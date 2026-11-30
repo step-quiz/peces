@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Taula lliure · Step Quiz</title>
+    <meta name="description" content="Una taula lliure de peces: tangram i pentòminos, per jugar o projectar a classe.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tokens.css?v=77bf56a6">
+    <link rel="stylesheet" href="css/peces.css?v=1bf4f240">
+    <link rel="stylesheet" href="css/web.css?v=055fc447">
+</head>
+<body>
+    <header class="capcalera">
+        <a class="marca" href="index.html">Peces</a>
+        <nav class="menu" aria-label="Seccions">
+            <a href="tangram.html">Tangram</a>
+            <a href="poliominos.html">Poliòminos</a>
+            <a href="taula.html" aria-current="page">Taula lliure</a>
+        </nav>
+    </header>
+
+    <main class="taula">
+        <h1 class="sr">Taula lliure</h1>
+        <div class="barra-eines" role="toolbar" aria-label="Eines de la taula">
+            <button type="button" id="afegeix-tangram">+ Tangram</button>
+            <button type="button" id="afegeix-pentominos">+ Pentòminos</button>
+            <span class="separa" aria-hidden="true"></span>
+            <button type="button" id="gira">Gira</button>
+            <button type="button" id="reflecteix">Reflecteix</button>
+            <button type="button" id="duplica">Duplica</button>
+            <button type="button" id="treu">Treu</button>
+            <span class="separa" aria-hidden="true"></span>
+            <button type="button" id="desfes">Desfés</button>
+            <button type="button" id="refes">Refés</button>
+            <button type="button" id="buida">Buida la taula</button>
+            <span class="separa" aria-hidden="true"></span>
+            <button type="button" id="baixa">Baixa</button>
+            <label class="boto-fitxer" for="obre">Obre</label>
+            <input type="file" id="obre" accept=".json,application/json" class="sr">
+        </div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <section class="zona-tauler" aria-label="Taula">
+            <svg id="taulell" class="taulell" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Peces de la taula"></svg>
+        </section>
+        <p id="ajuda" class="ajuda"></p>
+    </main>
+
+    <footer class="peu">
+        <p>Material de Step Quiz · contingut CC BY-NC-SA 4.0, codi MIT. Funciona sense connexió: no s’envia res enlloc.</p>
+    </footer>
+
+    <script src="js/motor/peces.js?v=5b93147d"></script>
+    <script src="js/motor/poliominos.js?v=376b2ac4"></script>
+    <script src="js/motor/tangram.js?v=dd9d750c"></script>
+    <script src="js/ui/textos.js?v=9ff1b285"></script>
+    <script src="js/ui/comu.js?v=f6158c15"></script>
+    <script src="js/ui/peces-svg.js?v=7b03eced"></script>
+    <script src="js/ui/taula.js?v=2b4dd778"></script>
+</body>
+</html>

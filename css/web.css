@@ -1,0 +1,408 @@
+/*
+============================================================================
+PROJECTE: peces (Step Quiz, vanilla JS)
+FITXER: css/web.css
+ROL: Estils del web Peces: capçalera i menú, portada, llista de reptes,
+     taulell, panell, quadrícula i galeria dels poliòminos, taula lliure.
+     Mòbil (390 px) sense desplaçament horitzontal; mode fosc amb les
+     variables de css/tokens.css. Els colors de les peces: --peces-* (tokens).
+DEPENDÈNCIES: css/tokens.css i css/peces.css (es carreguen abans).
+============================================================================
+*/
+* {
+    box-sizing: border-box;
+}
+html {
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    margin: 0;
+    padding: 12px 16px 24px;
+    font-family: var(--lletra);
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--fons);
+}
+button,
+input {
+    font: inherit;
+}
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+[hidden] {
+    display: none !important;
+}
+:focus-visible {
+    outline: 3px solid var(--peces-focus);
+    outline-offset: 2px;
+}
+
+/* ── Capçalera ─────────────────────────────────────────────────────────── */
+.capcalera {
+    max-width: 1100px;
+    margin: 0 auto 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 20px;
+}
+.marca {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: var(--primari-fosc);
+    text-decoration: none;
+}
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+}
+.menu a {
+    color: var(--primari-fosc);
+}
+.menu a[aria-current='page'] {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ── Portada ───────────────────────────────────────────────────────────── */
+.portada {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.portada h1 {
+    margin: 10px 0 2px;
+    font-size: 2em;
+}
+.lema {
+    margin: 0 0 16px;
+    color: var(--text-suau);
+}
+.targetes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+.targeta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    padding: 16px;
+    border: 1px solid var(--vora-panell);
+    border-radius: var(--radi);
+    background: var(--panell);
+    color: var(--text);
+    text-decoration: none;
+}
+.targeta:hover {
+    border-color: var(--primari);
+}
+.t-nom {
+    font-weight: 700;
+    font-size: 1.2em;
+    color: var(--primari-fosc);
+}
+.t-desc {
+    color: var(--text-suau);
+}
+
+/* ── Reptes ────────────────────────────────────────────────────────────── */
+.reptes {
+    max-width: 1100px;
+    margin: 0 auto 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.grup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+.grup-nom {
+    min-width: 5.5em;
+    font-weight: 600;
+    color: var(--text-suau);
+}
+.repte {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--vora-panell);
+    border-radius: 999px;
+    background: var(--panell);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+}
+.repte.fet {
+    border-color: var(--be);
+    color: var(--be);
+}
+.repte.actual {
+    background: var(--primari);
+    border-color: var(--primari);
+    color: var(--panell);
+}
+.repte:disabled {
+    cursor: not-allowed;
+    color: var(--text-suau);
+    background: var(--fons);
+}
+
+/* ── Disposició ────────────────────────────────────────────────────────── */
+.principal {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 16px;
+    align-items: start;
+}
+@media (max-width: 820px) {
+    .principal {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.zona-tauler,
+.zona-panell {
+    background: var(--panell);
+    border: 1px solid var(--vora-panell);
+    border-radius: var(--radi);
+    box-shadow: var(--ombra);
+}
+.zona-tauler {
+    padding: 4px;
+}
+.zona-panell {
+    padding: 12px 14px;
+}
+.zona-panell h1 {
+    margin: 0 0 6px;
+    font-size: 1.25em;
+}
+.sub {
+    margin: 14px 0 6px;
+    font-size: 1em;
+}
+.enunciat {
+    margin: 0 0 10px;
+}
+.ajuda {
+    margin: 12px 0 0;
+    font-size: 0.88em;
+    color: var(--text-suau);
+}
+
+/* ── Taulell ───────────────────────────────────────────────────────────── */
+.taulell {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--t-fons);
+    border-radius: 6px;
+}
+.zona {
+    fill: none;
+    stroke: var(--t-zona);
+    stroke-width: 2px;
+    stroke-dasharray: 6 5;
+}
+.silueta {
+    fill: var(--t-silueta);
+    fill-opacity: 0.35;
+    stroke: var(--t-silueta);
+    stroke-width: 1.5px;
+    stroke-linejoin: round;
+}
+
+/* ── Pregunta i missatges ──────────────────────────────────────────────── */
+.pregunta {
+    margin: 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.fila {
+    display: flex;
+    gap: 8px;
+}
+.pregunta input {
+    width: 7em;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 2px solid var(--vora-panell);
+    border-radius: 8px;
+    background: var(--fons);
+    color: var(--text);
+}
+.feedback:empty {
+    display: none;
+}
+.feedback {
+    margin: 8px 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+.feedback.be {
+    background: var(--be-fons);
+    color: var(--be);
+    font-weight: 600;
+}
+.feedback.info {
+    background: var(--info-fons);
+    color: var(--info);
+}
+.feedback.error {
+    background: var(--error-fons);
+    color: var(--error);
+}
+
+/* ── Botons ────────────────────────────────────────────────────────────── */
+.accions,
+.barra-eines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+.accions button,
+.pregunta button,
+.barra-eines button,
+.boto-fitxer {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 2px solid var(--primari);
+    border-radius: 8px;
+    background: var(--panell);
+    color: var(--primari-fosc);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+}
+.accions button:disabled,
+.barra-eines button:disabled {
+    border-color: var(--vora-panell);
+    color: var(--text-suau);
+    cursor: not-allowed;
+}
+.accions .primari {
+    background: var(--primari);
+    color: var(--panell);
+}
+.accions .primari:disabled {
+    background: var(--panell);
+    color: var(--text-suau);
+}
+.barra-eines .segur {
+    background: var(--error-fons);
+    border-color: var(--error);
+    color: var(--error);
+}
+.separa {
+    width: 1px;
+    align-self: stretch;
+    background: var(--vora-panell);
+}
+input[type='file']:focus-visible + .boto-fitxer,
+.boto-fitxer:focus-within {
+    outline: 3px solid var(--peces-focus);
+    outline-offset: 2px;
+}
+
+/* ── Poliòminos ────────────────────────────────────────────────────────── */
+.repte.ample {
+    padding: 6px 14px;
+}
+.quadricula {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    height: auto;
+}
+.casella {
+    fill: var(--t-casella);
+    stroke: var(--vora-panell);
+    stroke-width: 0.02;
+    cursor: pointer;
+}
+.casella.on {
+    fill: var(--t-casella-on);
+}
+.casella:focus {
+    outline: none;
+    stroke: var(--peces-focus);
+    stroke-width: 0.08;
+}
+.galeria {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 8px;
+}
+.forat {
+    aspect-ratio: 1;
+    max-width: 100%;
+    border: 2px dashed var(--vora-panell);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.forat.ple {
+    border-style: solid;
+    border-color: var(--primari);
+    background: var(--primari-clar);
+}
+.forat.ressalt {
+    border-color: var(--peces-focus);
+    border-width: 3px;
+}
+.forat svg {
+    width: 80%;
+    height: 80%;
+}
+.ratlla {
+    fill: var(--primari);
+    stroke: var(--primari-clar);
+    stroke-width: 1px;
+}
+.contorn {
+    fill: none;
+    stroke: var(--primari-fosc);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+}
+
+/* ── Taula lliure ──────────────────────────────────────────────────────── */
+.taula {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.taula .barra-eines {
+    margin: 0 0 8px;
+}
+
+/* ── Peu ───────────────────────────────────────────────────────────────── */
+.peu {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    color: var(--text-suau);
+    font-size: 0.85em;
+}
