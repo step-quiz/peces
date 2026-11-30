@@ -1,0 +1,12 @@
+# Només el codi: els HTML, els Markdown i els fitxers de dades queden com estan
+*.html
+*.md
+*.svg
+_headers
+_uploads/
+*.json
+# Fitxers comuns (step-quiz-commons): no es reformaten aquí
+js/motor/peces.js
+js/ui/peces-svg.js
+js/ui/gest.js
+css/peces.css

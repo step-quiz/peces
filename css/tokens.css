@@ -1,0 +1,80 @@
+/*
+============================================================================
+PROJECTE: peces (Step Quiz, vanilla JS)
+FITXER: css/tokens.css
+ROL: Colors i mides comuns, en mode clar i fosc. La resta dels estils només
+     fan servir aquestes variables. Contrast del text ≥ 4,5:1.
+DEPENDÈNCIES: cap. Es carrega abans de css/peces.css.
+============================================================================
+*/
+:root {
+    --text: #1e293b;
+    --text-suau: #475569;
+    --fons: #f8fafc;
+    --panell: #ffffff;
+    --vora-panell: #e2e8f0;
+    --primari: #0f766e;
+    --primari-fosc: #115e59;
+    --primari-clar: #ccfbf1;
+    --be: #047857;
+    --be-fons: #d1fae5;
+    --error: #b91c1c;
+    --error-fons: #fee2e2;
+    --info: #1d4ed8;
+    --info-fons: #dbeafe;
+
+    /* Taulell i peces (les variables --peces-* les llegeix css/peces.css) */
+    --t-fons: #fffdf7;
+    --t-zona: #e7e2d6;
+    --t-silueta: #57534e;
+    --peces-a: #2563eb;
+    --peces-b: #1e3a8a;
+    --peces-c: #d97706;
+    --peces-d: #dc2626;
+    --peces-e: #15803d;
+    --peces-vora: #ffffff;
+    --peces-focus: #f59e0b;
+    --peces-punt: #d6d3d1;
+    --peces-solapada: #dc2626;
+    --t-casella: #f1efe9;
+    --t-casella-on: #0f766e;
+
+    --radi: 10px;
+    --ombra: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --lletra: system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text: #e2e8f0;
+        --text-suau: #94a3b8;
+        --fons: #0f172a;
+        --panell: #1e293b;
+        --vora-panell: #334155;
+        --primari: #2dd4bf;
+        --primari-fosc: #5eead4;
+        --primari-clar: #134e4a;
+        --be: #6ee7b7;
+        --be-fons: #064e3b;
+        --error: #fca5a5;
+        --error-fons: #450a0a;
+        --info: #93c5fd;
+        --info-fons: #1e3a8a;
+
+        --t-fons: #1c1917;
+        --t-zona: #3f3a33;
+        --t-silueta: #a8a29e;
+        --peces-a: #60a5fa;
+        --peces-b: #818cf8;
+        --peces-c: #fbbf24;
+        --peces-d: #f87171;
+        --peces-e: #4ade80;
+        --peces-vora: #1c1917;
+        --peces-focus: #fde047;
+        --peces-punt: #44403c;
+        --peces-solapada: #f87171;
+        --t-casella: #292524;
+        --t-casella-on: #2dd4bf;
+        --ombra: none;
+    }
+}

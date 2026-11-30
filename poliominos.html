@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Poliòminos · Step Quiz</title>
+    <meta name="description" content="Troba tots els triòminos, tetròminos i pentòminos.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tokens.css?v=77bf56a6">
+    <link rel="stylesheet" href="css/peces.css?v=1bf4f240">
+    <link rel="stylesheet" href="css/web.css?v=055fc447">
+</head>
+<body>
+    <header class="capcalera">
+        <a class="marca" href="index.html">Peces</a>
+        <nav class="menu" aria-label="Seccions">
+            <a href="tangram.html">Tangram</a>
+            <a href="poliominos.html" aria-current="page">Poliòminos</a>
+            <a href="taula.html">Taula lliure</a>
+        </nav>
+    </header>
+
+    <nav id="reptes" class="reptes" aria-label="Col·leccions"></nav>
+
+    <main class="principal">
+        <section class="zona-tauler" aria-label="Quadrícula">
+            <svg id="quadricula" class="quadricula" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Quadrícula de 6 per 6"></svg>
+        </section>
+        <section class="zona-panell" aria-labelledby="titol-repte">
+            <h1 id="titol-repte">Poliòminos</h1>
+            <p id="enunciat" class="enunciat"></p>
+            <div class="accions">
+                <button type="button" id="afegeix" class="primari">Afegeix a la col·lecció</button>
+                <button type="button" id="esborra">Esborra els quadrets</button>
+            </div>
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+            <h2 class="sub">Col·lecció</h2>
+            <ul id="galeria" class="galeria"></ul>
+            <div class="accions">
+                <button type="button" id="seguent" class="primari" hidden>Repte següent</button>
+            </div>
+            <p id="ajuda" class="ajuda"></p>
+        </section>
+    </main>
+
+    <footer class="peu">
+        <p>Material de Step Quiz · contingut CC BY-NC-SA 4.0, codi MIT. Funciona sense connexió: no s’envia res enlloc.</p>
+    </footer>
+
+    <script src="js/motor/peces.js?v=5b93147d"></script>
+    <script src="js/motor/poliominos.js?v=376b2ac4"></script>
+    <script src="js/ui/textos.js?v=9ff1b285"></script>
+    <script src="js/ui/comu.js?v=f6158c15"></script>
+    <script src="js/ui/poliominos.js?v=2dd151c4"></script>
+</body>
+</html>
