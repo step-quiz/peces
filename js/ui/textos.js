@@ -132,6 +132,43 @@
             noEntenc: 'Escriu una fracció, per exemple 3/8.',
         },
 
+        regletes: {
+            ajuda: 'Arrossega les regletes a les files de sobre la barra. Cada fila s’ha d’omplir amb regletes iguals, de punta a punta.',
+            llegenda: 'Llargada de cada color:',
+            R1: {
+                nom: 'La meitat',
+                enunciat: 'Omple la fila amb dues regletes iguals que facin el mateix que la barra de 10.',
+                fet: 'Fet! Dues regletes de 5 fan la de 10: la de 5 és 1/2 de la de 10.',
+            },
+            R2: {
+                nom: 'Un terç',
+                enunciat: 'Omple la fila amb regletes de 3 fins a fer la barra de 9.',
+                pregunta: 'La regleta de 3, quina part és de la barra de 9?',
+                fet: 'Fet! Tres regletes de 3 fan 9: la de 3 és 1/3 de la de 9.',
+            },
+            R3: {
+                nom: 'Quarts',
+                enunciat: 'Omple la fila amb quatre regletes iguals que facin la barra de 8.',
+                pregunta: 'Cada una d’aquestes regletes, quina part és de la barra de 8?',
+                fet: 'Fet! Quatre regletes de 2 fan 8: cada una és 1/4 de la barra.',
+            },
+            R4: {
+                nom: 'Cinquens i desens',
+                enunciat: 'Omple una fila amb regletes de 2 i la de sobre amb regletes d’1, totes dues fins a 10.',
+                pregunta:
+                    'Mira les dues files: 1/5 de la barra fa el mateix que quants desens? Escriu-ho com a fracció.',
+                fet: 'Fet! Una regleta de 2 tapa dues d’1: 1/5 = 2/10. Són fraccions equivalents.',
+            },
+            R5: {
+                nom: 'El mur del 12',
+                enunciat:
+                    'Fes el mur de la barra de 12: una fila de meitats (6), una de terços (4), una de quarts (3) i una de sisens (2).',
+                pregunta: 'Mira el mur: amb sisens, quina fracció fa el mateix que 2/3?',
+                fet: 'Fet! Dos terços tapen quatre sisens: 2/3 = 4/6. El mur ensenya les fraccions equivalents.',
+            },
+            noEs: 'Encara no. Mira al mur quantes regletes de la fila tapen el mateix tros.',
+        },
+
         poliominos: {
             P3: {
                 nom: 'Triòminos',

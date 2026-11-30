@@ -51,14 +51,16 @@ suite('1. Fitxers citats i ordre dels scripts');
             'js/motor/peces.js js/motor/tangram.js js/ui/textos.js js/ui/comu.js js/ui/gest.js js/ui/peces-svg.js js/ui/tangram.js',
         'poliominos.html': 'js/motor/peces.js js/motor/poliominos.js js/ui/textos.js js/ui/comu.js js/ui/poliominos.js',
         'taula.html':
-            'js/motor/peces.js js/motor/poliominos.js js/motor/tangram.js js/ui/textos.js js/ui/comu.js js/ui/peces-svg.js js/ui/taula.js',
+            'js/motor/peces.js js/motor/poliominos.js js/motor/tangram.js js/motor/regletes.js js/ui/textos.js js/ui/comu.js js/ui/peces-svg.js js/ui/taula.js',
+        'regletes.html':
+            'js/motor/peces.js js/motor/tangram.js js/motor/regletes.js js/ui/textos.js js/ui/comu.js js/ui/peces-svg.js js/ui/regletes.js',
         'index.html': '',
     };
     for (const h of htmls) {
         const scripts = [...read(h).matchAll(/<script src="([^"?]+)/g)].map(m => m[1]);
         eq(`${h}: scripts en ordre (motor → textos → interfície)`, scripts.join(' '), ORDRE[h]);
     }
-    eq('4 pàgines', htmls.sort().join(' '), 'index.html poliominos.html tangram.html taula.html');
+    eq('5 pàgines', htmls.sort().join(' '), 'index.html poliominos.html regletes.html tangram.html taula.html');
 }
 
 suite('2. Cap petició a internet (i funciona amb doble clic)');

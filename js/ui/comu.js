@@ -7,7 +7,8 @@
  *   Claus: peces:v1:fets (reptes fets), peces:v1:tangram (posició de les peces
  *   de cada repte), peces:v1:poliominos (col·leccions), peces:v1:taula (taula
  *   lliure), peces:v1:gest (la mà que ensenya el gest, una vegada) i
- *   peces:v1:actual (el darrer repte del tangram obert).
+ *   peces:v1:actual (el darrer repte del tangram obert), peces:v1:regletes (posició
+ *   de les regletes de cada repte) i peces:v1:actualregletes (el darrer repte de regletes).
  * ARQUITECTURA: Script clàssic (window.Comu).
  * DEPENDÈNCIES: cap
  * ============================================================================
@@ -21,6 +22,8 @@
         taula: 'peces:v1:taula',
         gest: 'peces:v1:gest',
         actual: 'peces:v1:actual',
+        regletes: 'peces:v1:regletes',
+        actualregletes: 'peces:v1:actualregletes',
     };
     function llegeix(clau) {
         try {

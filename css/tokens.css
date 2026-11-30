@@ -38,6 +38,17 @@ DEPENDÈNCIES: cap. Es carrega abans de css/peces.css.
     --peces-solapada: #dc2626;
     --t-casella: #f1efe9;
     --t-casella-on: #0f766e;
+    /* Regletes: un color per a cada llargada */
+    --r1: #f8fafc;
+    --r2: #dc2626;
+    --r3: #84cc16;
+    --r4: #9333ea;
+    --r5: #facc15;
+    --r6: #15803d;
+    --r7: #1c1917;
+    --r8: #92400e;
+    --r9: #2563eb;
+    --r10: #f97316;
 
     --radi: 10px;
     --ombra: 0 1px 3px rgba(15, 23, 42, 0.08);
@@ -75,6 +86,16 @@ DEPENDÈNCIES: cap. Es carrega abans de css/peces.css.
         --peces-solapada: #f87171;
         --t-casella: #292524;
         --t-casella-on: #2dd4bf;
+        --r1: #e7e5e4;
+        --r2: #f87171;
+        --r3: #a3e635;
+        --r4: #c084fc;
+        --r5: #fde047;
+        --r6: #4ade80;
+        --r7: #78716c;
+        --r8: #d97706;
+        --r9: #60a5fa;
+        --r10: #fb923c;
         --ombra: none;
     }
 }
