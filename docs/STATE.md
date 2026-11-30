@@ -7,8 +7,8 @@ Agent memory. English. Update on every change.
 |---|---|---|
 | 1 | Web bootstrap, free table (G2), galleries (G4), tangram T1–T3, polyominoes P1 | **done 2026-11-30** |
 | 2 | Rods and fractions (R1): rods 1–10, fraction wall; never the trademark name | **done 2026-11-30** |
-| 3 | Algebra tiles: multiply/factorise with an x slider (A1), completing the square (A3) | pending |
-| last | T4: the 13 convex tangram polygons (gallery). The 13 lattice polygons are already known: enumerate convex area-16 polygons with 0/45/90° edges and keep those `resol()` solves — exactly 13 (Wang & Hsiung). Needs congruence up to 45° rotations | pending |
+| 3 | Algebra tiles: multiply/factorise with an x slider (A1), completing the square (A3) | **done 2026-11-30** |
+| last | T4: the 13 convex tangram polygons (gallery). The 13 lattice polygons are already known: enumerate convex area-16 polygons with 0/45/90° edges and keep those `resol()` solves — exactly 13 (Wang & Hsiung). Needs congruence up to 45° rotations | **done 2026-11-30** |
 
 Rejected: G3 printable sheets, P3 cube nets, P4 pentomino rectangles, R2, R3, A2. P2 (area & perimeter) dropped: it
 exists in `step-quiz/operacions` (`step-quiz.net/area-perimetre.html`); the user may want a plain link (not asked yet).
@@ -30,6 +30,13 @@ exists in `step-quiz/operacions` (`step-quiz.net/area-perimetre.html`); the user
 - axe found `aria-label` on a fixed piece without role (shared `peces-svg.js` labels fixed pieces but gives them no
   role). Worked around here by drawing the bar as background. **Not fixed in commons** (no web uses fixed pieces yet);
   fix there (role="img" for `.fixa`) before any web uses `fixa: true`.
+
+## 2026-11-30 — lot 3 and T4
+- `algebra.html` (AM1–AM3, AF1–AF3, AC1–AC3) with the x control; «+ Fitxes» in the free table. Algebra ids carry an A
+  prefix: the first draft used F1–F3, which clashed with the tangram fractions in `peces:v1:fets` (caught by the docs
+  test: duplicate README rows).
+- T4 = group «Convexos» (K1) in `tangram.html`: collection of the 13 convex polygons, congruence by hull signature.
+- Every item approved in the review artifact is done. Remaining ideas below.
 
 ## Ideas not done
 - Show one solution, named figurative silhouettes (design them with the solver), more fraction challenges.

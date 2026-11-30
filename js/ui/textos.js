@@ -27,6 +27,7 @@
             T1: 'Siluetes',
             T2: 'Fraccions',
             T3: 'Quadrats',
+            T4: 'Convexos',
         },
 
         reptes: {
@@ -115,6 +116,12 @@
                 nom: '6 peces',
                 fet: 'Fet! No es pot: sis peces sumen 12, 14 o 15 triangles petits, i amb peces del tangram cap quadrat no té aquesta àrea.',
             },
+            K1: {
+                nom: 'Els 13 convexos',
+                enunciat:
+                    'Amb les set peces es poden fer exactament 13 polígons convexos diferents. Fes-ne un a la zona de muntatge i afegeix-lo a la col·lecció.',
+                fet: 'Fet! Els tens tots. El 1942, Wang i Hsiung van demostrar que no n’hi ha cap més.',
+            },
             Q7: { nom: '7 peces', fet: 'Fet! Amb totes set, el quadrat gran del principi.' },
         },
 
@@ -127,9 +134,81 @@
             sesPot: 'Sí que es pot. Prova-ho una mica més.',
         },
 
+        convexos: {
+            col: 'Col·lecció',
+            no: 'Encara no: cal un polígon convex (sense cap entrant) fet amb les set peces, sense forats ni solapaments.',
+            repetit: 'Aquest ja el tens (potser girat o reflectit).',
+            nou: 'Nou! Ja és a la col·lecció.',
+        },
+
         fraccions: {
             noEs: 'Encara no. Compta quants triangles petits hi caben: el quadrat gran en té 16.',
             noEntenc: 'Escriu una fracció, per exemple 3/8.',
+        },
+
+        algebra: {
+            ajuda: 'Arrossega les fitxes; toca una fitxa x per girar-la. La x no és cap nombre: canvia-la amb el control i mira si la forma aguanta.',
+            grups: { A1: 'Multiplica i factoritza', A3: 'Quadrats' },
+            controlX: 'Llargada de x',
+            llegenda: 'x² és un quadrat de costat x; x és un rectangle de x per 1; 1 és un quadradet.',
+            nopot: 'No l’entenc. Escriu, per exemple, x^2+5x+6 o (x+2)(x+3).',
+            no: 'Encara no. Compta les fitxes de cada tipus del teu rectangle.',
+            formaM: 'És igual, però escriu-ho desenvolupat: sense parèntesis.',
+            formaF: 'És igual, però escriu-ho com a producte, amb parèntesis.',
+            AM1: {
+                nom: '(x + 1)(x + 2)',
+                enunciat: 'Omple el marc amb fitxes. Els costats fan x + 1 i x + 2.',
+                pregunta: 'Quin polinomi fan les fitxes? Escriu-lo desenvolupat.',
+                fet: 'Fet! (x + 1)(x + 2) = x² + 3x + 2: cada tros d’un costat es multiplica per cada tros de l’altre.',
+            },
+            AM2: {
+                nom: '(x + 2)(x + 3)',
+                enunciat: 'Omple el marc amb fitxes. Els costats fan x + 2 i x + 3. Al magatzem en sobren.',
+                pregunta: 'Quin polinomi fan les fitxes? Escriu-lo desenvolupat.',
+                fet: 'Fet! (x + 2)(x + 3) = x² + 5x + 6: 2x i 3x fan 5x, i 2 · 3 fan 6.',
+            },
+            AM3: {
+                nom: '(2x + 1)(x + 3)',
+                enunciat: 'Omple el marc amb fitxes. Els costats fan 2x + 1 i x + 3.',
+                pregunta: 'Quin polinomi fan les fitxes? Escriu-lo desenvolupat.',
+                fet: 'Fet! (2x + 1)(x + 3) = 2x² + 7x + 3: dues x² perquè el costat té dues x.',
+            },
+            AF1: {
+                nom: 'x² + 4x + 3',
+                enunciat: 'Fes un rectangle amb totes aquestes fitxes: una x², quatre x i tres 1.',
+                pregunta: 'Quant fan els costats? Escriu el polinomi com a producte.',
+                fet: 'Fet! x² + 4x + 3 = (x + 1)(x + 3): 1 + 3 = 4 i 1 · 3 = 3.',
+            },
+            AF2: {
+                nom: 'x² + 5x + 6',
+                enunciat: 'Fes un rectangle amb totes aquestes fitxes: una x², cinc x i sis 1.',
+                pregunta: 'Quant fan els costats? Escriu el polinomi com a producte.',
+                fet: 'Fet! x² + 5x + 6 = (x + 2)(x + 3): dos nombres que sumen 5 i multiplicats fan 6.',
+            },
+            AF3: {
+                nom: 'x² + 6x + 8',
+                enunciat: 'Fes un rectangle amb totes aquestes fitxes: una x², sis x i vuit 1.',
+                pregunta: 'Quant fan els costats? Escriu el polinomi com a producte.',
+                fet: 'Fet! x² + 6x + 8 = (x + 2)(x + 4). Amb 1 i 8 no surt: sumen 9, no 6.',
+            },
+            AC1: {
+                nom: '(x + 1)²',
+                enunciat: 'Fes un quadrat amb totes aquestes fitxes: una x², dues x i un 1.',
+                pregunta: 'Quant fa el costat? Escriu l’àrea com el quadrat del costat.',
+                fet: 'Fet! (x + 1)² = x² + 2x + 1: no és x² + 1, hi ha dues x enmig.',
+            },
+            AC2: {
+                nom: 'x² + 4x + ?',
+                enunciat: 'Fes un quadrat amb la x² i les quatre x. Hi has d’afegir unitats: les que calguin.',
+                pregunta: 'Quant fa el costat del quadrat? Escriu l’àrea com el quadrat del costat.',
+                fet: 'Fet! Has completat el quadrat: x² + 4x + 4 = (x + 2)². Les x es parteixen en dues meitats.',
+            },
+            AC3: {
+                nom: 'x² + 6x + ?',
+                enunciat: 'Fes un quadrat amb la x² i les sis x. Hi has d’afegir unitats: les que calguin.',
+                pregunta: 'Quant fa el costat del quadrat? Escriu l’àrea com el quadrat del costat.',
+                fet: 'Fet! x² + 6x + 9 = (x + 3)²: la meitat de 6 és 3, i 3² = 9 unitats a la cantonada.',
+            },
         },
 
         regletes: {

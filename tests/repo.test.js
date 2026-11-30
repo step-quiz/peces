@@ -51,16 +51,22 @@ suite('1. Fitxers citats i ordre dels scripts');
             'js/motor/peces.js js/motor/tangram.js js/ui/textos.js js/ui/comu.js js/ui/gest.js js/ui/peces-svg.js js/ui/tangram.js',
         'poliominos.html': 'js/motor/peces.js js/motor/poliominos.js js/ui/textos.js js/ui/comu.js js/ui/poliominos.js',
         'taula.html':
-            'js/motor/peces.js js/motor/poliominos.js js/motor/tangram.js js/motor/regletes.js js/ui/textos.js js/ui/comu.js js/ui/peces-svg.js js/ui/taula.js',
+            'js/motor/peces.js js/motor/poliominos.js js/motor/tangram.js js/motor/regletes.js js/motor/algebra.js js/ui/textos.js js/ui/comu.js js/ui/peces-svg.js js/ui/taula.js',
         'regletes.html':
             'js/motor/peces.js js/motor/tangram.js js/motor/regletes.js js/ui/textos.js js/ui/comu.js js/ui/peces-svg.js js/ui/regletes.js',
+        'algebra.html':
+            'js/motor/peces.js js/motor/tangram.js js/motor/algebra.js js/ui/textos.js js/ui/comu.js js/ui/peces-svg.js js/ui/algebra.js',
         'index.html': '',
     };
     for (const h of htmls) {
         const scripts = [...read(h).matchAll(/<script src="([^"?]+)/g)].map(m => m[1]);
         eq(`${h}: scripts en ordre (motor → textos → interfície)`, scripts.join(' '), ORDRE[h]);
     }
-    eq('5 pàgines', htmls.sort().join(' '), 'index.html poliominos.html regletes.html tangram.html taula.html');
+    eq(
+        '6 pàgines',
+        htmls.sort().join(' '),
+        'algebra.html index.html poliominos.html regletes.html tangram.html taula.html'
+    );
 }
 
 suite('2. Cap petició a internet (i funciona amb doble clic)');
@@ -136,7 +142,7 @@ suite('6. Llicència, atribució i capçaleres de Cloudflare');
         "<!-- atribucio-centre:inici -->\n\n---\n\nMaterial desenvolupat per **David Arso Civil** per al Departament de Matemàtiques de l'INS Miquel Tarradell.\nContingut sota CC BY-NC-SA 4.0, codi sota llicència MIT. Vegeu [`LLICENCIA.md`](LLICENCIA.md).\n\n<!-- atribucio-centre:final -->";
     ok('el README acaba amb el bloc d’atribució', read('README.md').trimEnd().endsWith(bloc));
     ok("_headers: la CSP diu connect-src 'none'", /connect-src 'none'/.test(read('_headers')));
-    ok('el README cita els 20 reptes del tangram', (read('README.md').match(/^\| [SFQ]\d+ · /gm) || []).length === 20);
+    ok('el README cita els 21 reptes del tangram', (read('README.md').match(/^\| [SFQK]\d+ · /gm) || []).length === 21);
     ok(
         'CLAUDE.md porta el bloc de regles comunes',
         /<!-- regles-comunes:inici -->[\s\S]+<!-- regles-comunes:fi -->/.test(read('CLAUDE.md'))

@@ -4,13 +4,13 @@
  * FITXER: js/ui/taula.js
  * ROL: El controlador de taula.html: una taula lliure, sense reptes ni
  *      veredicte (decisió G2), per jugar i per projectar a classe. Afegir un
- *      tangram, els 12 pentòminos o les regletes de l'1 al 10, girar, reflectir, duplicar i treure la peça
+ *      tangram, els 12 pentòminos, les regletes de l'1 al 10 o fitxes d'àlgebra, girar, reflectir, duplicar i treure la peça
  *      triada, desfer i refer, buidar la taula, baixar-la en un fitxer i obrir-la.
  *   Es desa sola a peces:v1:taula (format de Peces.serialitza).
  * ARQUITECTURA: Script clàssic. Fa servir Peces, PecesSVG, Poliominos, Tangram
- *      (només les classes de color), Regletes, Textos i Comu.
+ *      (només les classes de color), Regletes, Algebra, Textos i Comu.
  * DEPENDÈNCIES: js/motor/peces.js, js/ui/peces-svg.js, js/motor/poliominos.js,
- *      js/motor/tangram.js, js/motor/regletes.js, js/ui/textos.js, js/ui/comu.js
+ *      js/motor/tangram.js, js/motor/regletes.js, js/motor/algebra.js, js/ui/textos.js, js/ui/comu.js
  * ============================================================================
  */
 (function () {
@@ -175,6 +175,17 @@
             var rs = [];
             for (var n = 10; n >= 1; n--) rs.push(window.Regletes.regleta(n));
             afegeix(rs);
+        });
+        $('afegeix-fitxes').addEventListener('click', function () {
+            var A = window.Algebra;
+            afegeix([
+                A.fitxa('x2', A.X0),
+                A.fitxa('x', A.X0),
+                A.fitxa('x', A.X0),
+                A.fitxa('1', A.X0),
+                A.fitxa('1', A.X0),
+                A.fitxa('1', A.X0),
+            ]);
         });
         $('gira').addEventListener('click', function () {
             var p = triada();

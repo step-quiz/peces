@@ -37,9 +37,9 @@ for ruta in re.findall(r'`([^`\s]+\.(?:js|css|html|py|yml|md))(?:\?[^`]*)?`', re
 # 2. Tangram
 textos = llegeix('js/ui/textos.js')
 motor = llegeix('js/motor/tangram.js')
-ordre = re.findall(r"id: '([SF]\d+)'", motor) + [f'Q{n}' for n in range(1, 8)]
-noms = dict(re.findall(r"^\s{12}([SFQ]\d+): \{\s*\n?\s*nom: '([^']+)'", textos, re.M))
-files = re.findall(r'^\| ([SFQ]\d+) · ([^|]+?) \|', readme, re.M)
+ordre = re.findall(r"id: '([SF]\d+)'", motor) + [f'Q{n}' for n in range(1, 8)] + ['K1']
+noms = dict(re.findall(r"^\s{12}([SFQK]\d+): \{\s*\n?\s*nom: '([^']+)'", textos, re.M))
+files = re.findall(r'^\| ([SFQK]\d+) · ([^|]+?) \|', readme, re.M)
 comprova([f for f, _ in files] == ordre, f'README.md: la taula del tangram no va en l’ordre {ordre}')
 for f, nom in files:
     nc = noms.get(f, '').replace('’', "'")
@@ -62,6 +62,15 @@ for rid, ref in ids:
              f'README.md: falta la fila «| {rid} · {nom} | {ref} |» (barra de {ref})')
 comprova('k < 300' in llegeix('tests/regletes.test.js') and '300 files' in readme,
          'README.md i tests/regletes.test.js: 300 files a l’atzar')
+
+# 3c. Fitxes d'àlgebra
+ma = llegeix('js/motor/algebra.js')
+for aid in re.findall(r"id: '(A[MFC]\d)',\s*grup", ma):
+    nom = re.search(rf"\s{{12}}{aid}: \{{\s*nom: '([^']+)'", textos).group(1)
+    comprova(f'| {aid} · {nom} |' in readme, f'README.md: falta la fila «| {aid} · {nom} |» de les fitxes')
+xs = re.search(r'var XS = \[([^\]]+)\]', ma).group(1).replace(' ', '')
+comprova(xs.replace('.', ',').replace(',', '; ', 0) and all(v.replace('.', ',') in readme for v in xs.split(',')),
+         f'README.md ha de citar les x que es poden triar ({xs})')
 
 # 4. Claus de localStorage
 for clau in re.findall(r"'(peces:v1:[a-z]+)'", llegeix('js/ui/comu.js')):
