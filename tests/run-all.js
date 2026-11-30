@@ -17,6 +17,7 @@ const TESTS = [
     ['Tangram', 'tests/tangram.test.js'],
     ['Poliòminos', 'tests/poliominos.test.js'],
     ['Regletes', 'tests/regletes.test.js'],
+    ['Fitxes d’àlgebra', 'tests/algebra.test.js'],
     ['Repositori', 'tests/repo.test.js'],
     ['Versions dels CSS i JS (?v=)', 'tools/versio.py', ['--comprova']],
     ['Documentació ↔ codi', 'tests/docs_vs_codi.py'],

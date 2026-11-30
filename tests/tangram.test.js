@@ -10,6 +10,8 @@
  *      ha (cap suma de 6 peces és l'àrea d'un quadrat de la xarxa); el que no és
  *      un quadrat no compta; i el quadrat aguanta 300 moviments a l'atzar.
  *   3. Taulell: les peces comencen al magatzem, sense solapar-se ni tapar la silueta.
+ *   3b. Convexos (T4): l'enumeració en dona exactament 13 i són els de CONVEXOS; cada
+ *      un es reconeix girat, mogut o reflectit; la barca i sis peces no compten.
  *   4. Fraccions escrites, cadena de reptes oberts.
  * ÚS: node tests/tangram.test.js
  * ============================================================================
@@ -214,6 +216,83 @@ suite('3. Taulell');
     }
 }
 
+suite('3b. Els 13 polígons convexos (T4)');
+{
+    // l'enumeració: polígons convexos d'àrea 16 amb costats a 0°, 45° o 90°, que tenen solució
+    const D = [
+        [1, 0],
+        [1, 1],
+        [0, 1],
+        [-1, 1],
+        [-1, 0],
+        [-1, -1],
+        [0, -1],
+        [1, -1],
+    ];
+    const vistos = new Set();
+    const trobats = [];
+    const M = 8;
+    for (let a0 = 0; a0 <= M; a0++)
+        for (let a1 = 0; a1 <= M; a1++)
+            for (let a2 = 0; a2 <= M; a2++)
+                for (let a3 = 0; a3 <= M; a3++)
+                    for (let a4 = 0; a4 <= M; a4++)
+                        for (let a5 = 0; a5 <= M; a5++) {
+                            const a7 = a3 + a4 + a5 - a0 - a1;
+                            if (a7 < 0 || a7 > M) continue;
+                            const a6 = a1 + a2 + a3 - a5 - a7;
+                            if (a6 < 0 || a6 > M) continue;
+                            const a = [a0, a1, a2, a3, a4, a5, a6, a7];
+                            if (a.filter(v => v > 0).length < 3) continue;
+                            const pol = [[0, 0]];
+                            let x = 0,
+                                y = 0;
+                            a.forEach((l, k) => {
+                                if (!l) return;
+                                x += D[k][0] * l;
+                                y += D[k][1] * l;
+                                pol.push([x, y]);
+                            });
+                            pol.pop();
+                            if (Math.abs(P.area(pol) - 16) > 1e-9) continue;
+                            const sig = TG.signatura(pol);
+                            if (vistos.has(sig)) continue;
+                            vistos.add(sig);
+                            if (resol(pol)) trobats.push(sig);
+                        }
+    eq('l’enumeració en troba exactament 13', trobats.length, 13);
+    eq('són els 13 de CONVEXOS', trobats.slice().sort().join('|'), TG.CONVEXOS.map(TG.signatura).sort().join('|'));
+    let s = 11;
+    const rnd = () => ((s = (s * 1103515245 + 12345) >>> 0), s / 4294967296);
+    TG.CONVEXOS.forEach((pol, k) => {
+        const sol = resol(pol);
+        let bons = 0;
+        for (let t = 0; t < 20; t++) {
+            const g = 45 * Math.floor(rnd() * 8);
+            const r = { silueta: pol, gir: g };
+            const ob = pol.map(q => TG.gira(q, g)).map(q => [q[0] + 2 + rnd() * 3, q[1] + 2 + rnd() * 3]);
+            if (TG.convex(colloca(sol, r, { objectiu: ob })) === k) bons++;
+        }
+        eq(`convex ${k + 1}: es reconeix girat i mogut (20 de 20)`, bons, 20);
+        // reflectit sencer (mirall de tot el polígon)
+        const mir = pol.map(q => [-q[0], q[1]]);
+        const solm = resol(mir);
+        eq(
+            `convex ${k + 1}: reflectit també és el mateix`,
+            TG.convex(colloca(solm, { silueta: mir, gir: 0 }, { objectiu: mir })),
+            k
+        );
+    });
+    const barca = TG.troba('S8');
+    eq(
+        'la barca (no convexa) no compta',
+        TG.convex(colloca(resol(barca.silueta), barca, { objectiu: barca.silueta })),
+        -1
+    );
+    const q = TG.CONVEXOS[12];
+    eq('amb sis peces no compta', TG.convex(colloca(resol(q), { silueta: q, gir: 0 }, { objectiu: q }).slice(1)), -1);
+}
+
 suite('4. Fraccions i cadena');
 {
     eq('«3/8»', JSON.stringify(TG.fraccio('3/8')), '[3,8]');
@@ -225,7 +304,11 @@ suite('4. Fraccions i cadena');
     eq('«0,5» no (cal una fracció)', TG.fraccio('0,5'), null);
     ok('2/16 = 1/8', TG.iguals([2, 16], [1, 8]));
     ok('3/16 ≠ 1/8', !TG.iguals([3, 16], [1, 8]));
-    eq('S1, F1 i Q1 oberts al principi', ['S1', 'F1', 'Q1'].map(id => TG.obert(id, [])).join(), 'true,true,true');
+    eq(
+        'S1, F1, Q1 i K1 oberts al principi',
+        ['S1', 'F1', 'Q1', 'K1'].map(id => TG.obert(id, [])).join(),
+        'true,true,true,true'
+    );
     eq('S2 tancat al principi', TG.obert('S2', []), false);
     eq('S2 obert quan S1 és fet', TG.obert('S2', ['S1']), true);
     const ids = TG.LLISTA.map(r => r.id);

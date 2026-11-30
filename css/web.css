@@ -495,3 +495,51 @@ input[type='file']:focus-visible + .boto-fitxer,
     border-radius: 3px;
     border: 1px solid var(--vora-panell);
 }
+
+/* ── Fitxes d'àlgebra ──────────────────────────────────────────────────── */
+.peca.x2 {
+    fill: var(--peces-a);
+}
+.peca.xx {
+    fill: var(--peces-e);
+}
+.peca.u {
+    fill: var(--peces-c);
+}
+.control-x {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 12px;
+}
+.control-x label {
+    font-weight: 600;
+}
+.control-x input {
+    flex: 1 1 140px;
+    min-height: 44px;
+    accent-color: var(--primari);
+}
+.valor-x {
+    font-variant-numeric: tabular-nums;
+    min-width: 5.5em;
+}
+
+/* ── Col·lecció dels convexos (tangram) ────────────────────────────────── */
+#col .primari {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 2px solid var(--primari);
+    border-radius: 8px;
+    background: var(--primari);
+    color: var(--panell);
+    font-weight: 600;
+    cursor: pointer;
+}
+.contorn-ple {
+    fill: var(--primari);
+    stroke: var(--primari-fosc);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+}

@@ -3,8 +3,9 @@
  * PROJECTE: peces (Step Quiz, vanilla JS)
  * FITXER: js/ui/tangram.js
  * ROL: El controlador de tangram.html: els tres grups de reptes (siluetes,
- *      fraccions, quadrats), el taulell de peces, la pregunta de fracció, el
- *      botó «No es pot fer» dels quadrats i el veredicte.
+ *      fraccions, quadrats, convexos), el taulell de peces, la pregunta de
+ *      fracció, el botó «No es pot fer» dels quadrats, la col·lecció dels 13
+ *      polígons convexos (peces:v1:convexos) i el veredicte.
  *   La posició de les peces de cada repte es desa (peces:v1:tangram) i es
  *   torna a posar si quadra amb les peces del repte.
  * ARQUITECTURA: Script clàssic. Fa servir Peces, PecesSVG, Gest, Tangram,
@@ -43,7 +44,7 @@
     function pintaReptes() {
         var nav = $('reptes');
         nav.textContent = '';
-        ['T1', 'T2', 'T3'].forEach(function (g) {
+        ['T1', 'T2', 'T3', 'T4'].forEach(function (g) {
             var fila = document.createElement('div');
             fila.className = 'grup';
             var h = document.createElement('span');
@@ -159,6 +160,8 @@
         $('titol-repte').textContent = T.grups[r.grup] + ' · ' + nomRepte(r);
         $('enunciat').textContent = r.grup === 'T3' ? T.quadrats.enunciat(r.n) : T.reptes[r.id].enunciat;
         $('no-pot').hidden = r.grup !== 'T3';
+        $('col').hidden = r.grup !== 'T4';
+        if (r.grup === 'T4') pintaGaleria(-1);
         $('pregunta').hidden = true;
         $('pregunta-text').textContent = T.reptes[r.id].pregunta || '';
         $('resposta').value = '';
@@ -220,6 +223,9 @@
         } else if (r.grup === 'T3') {
             if (r.possible && dins.length === r.n && TG.quadrat(dins)) fet();
             else if (!(S.estat === 'fet' && !r.possible)) noFet();
+        } else if (r.grup === 'T4') {
+            if (convexos().length === TG.CONVEXOS.length) fet();
+            else noFet();
         }
         $('desfes').disabled = !S.taulell.potDesfer();
         $('refes').disabled = !S.taulell.potRefer();
@@ -236,6 +242,64 @@
             S.resposta[r.id] = true;
             comprova(S.taulell.peces(), false);
         } else C.avis($('feedback'), T.fraccions.noEs, 'info');
+    }
+
+    // ── T4 · Col·lecció dels convexos ─────────────────────────────────────
+    function convexos() {
+        var l = C.llegeix(C.CLAU.convexos);
+        if (!Array.isArray(l)) return [];
+        return l.filter(function (k, i) {
+            return Number.isInteger(k) && k >= 0 && k < TG.CONVEXOS.length && l.indexOf(k) === i;
+        });
+    }
+    function pintaGaleria(ressalta) {
+        var gal = $('galeria');
+        gal.textContent = '';
+        var trobats = convexos();
+        for (var i = 0; i < TG.CONVEXOS.length; i++) {
+            var li = document.createElement('li');
+            var k = trobats[i];
+            li.className =
+                'forat' + (k !== undefined ? ' ple' : '') + (k !== undefined && k === ressalta ? ' ressalt' : '');
+            if (k !== undefined) {
+                var svg = document.createElementNS($('taulell').namespaceURI, 'svg');
+                svg.setAttribute('role', 'img');
+                svg.setAttribute('aria-label', 'Polígon trobat');
+                var pol = TG.CONVEXOS[k];
+                var b = P.caixa(pol);
+                var m = Math.max(b.x1 - b.x0, b.y1 - b.y0);
+                svg.setAttribute('viewBox', [b.x0 - 0.5, -b.y1 - 0.5, m + 1, m + 1].join(' '));
+                var g = document.createElementNS(svg.namespaceURI, 'polygon');
+                g.setAttribute(
+                    'points',
+                    pol
+                        .map(function (q) {
+                            return q[0] + ',' + -q[1];
+                        })
+                        .join(' ')
+                );
+                g.setAttribute('class', 'contorn-ple');
+                g.setAttribute('vector-effect', 'non-scaling-stroke');
+                svg.appendChild(g);
+                li.appendChild(svg);
+            } else li.setAttribute('aria-label', 'Encara no trobat');
+            gal.appendChild(li);
+        }
+    }
+    function afegeixConvex() {
+        var dins = TG.aLaZona(S.taulell.peces(), S.prep.zona);
+        var k = TG.convex(dins);
+        if (k < 0) return C.avis($('feedback'), T.convexos.no, 'info');
+        var l = convexos();
+        if (l.indexOf(k) >= 0) {
+            pintaGaleria(k);
+            return C.avis($('feedback'), T.convexos.repetit, 'info');
+        }
+        l.push(k);
+        C.escriu(C.CLAU.convexos, l);
+        pintaGaleria(k);
+        if (l.length === TG.CONVEXOS.length) comprova(S.taulell.peces(), false);
+        else C.avis($('feedback'), T.convexos.nou, 'be');
     }
 
     function noEsPot() {
@@ -270,6 +334,9 @@
             S.taulell.posa(S.prep.peces, { anima: true, causa: 'reinicia' });
         });
         $('no-pot').addEventListener('click', noEsPot);
+        $('afegeix-convex').textContent = T.botons.afegeix;
+        $('titol-col').textContent = T.convexos.col;
+        $('afegeix-convex').addEventListener('click', afegeixConvex);
         $('form-pregunta').addEventListener('submit', function (e) {
             e.preventDefault();
             respon();

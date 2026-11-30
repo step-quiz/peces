@@ -2,13 +2,16 @@
  * ============================================================================
  * PROJECTE: peces (Step Quiz, vanilla JS)
  * FITXER: js/motor/tangram.js
- * ROL: Els reptes del tangram (T1 siluetes, T2 fraccions, T3 quadrats) i les
+ * ROL: Els reptes del tangram (T1 siluetes, T2 fraccions, T3 quadrats, T4 la
+ *      col·lecció dels 13 polígons convexos) i les
  *      comprovacions que no són del motor comú:
  *   - prepara(repte): el taulell d'un repte (caixa, zona de muntatge, silueta
  *     ja col·locada i girada, punts d'encaix, peces inicials al magatzem).
  *   - aLaZona(peces, zona): les peces que l'alumne ha posat a la zona.
  *   - quadrat(peces): si les peces fan un quadrat sense forats ni solapaments.
  *   - fraccio(text): llegeix «3/8» o «2» → [num, den] (o null); iguals(a, b).
+ *   - convex(peces): quin dels 13 polígons convexos fan les set peces (−1 si cap);
+ *     signatura(pol): empremta que no canvia en moure, girar o reflectir.
  *   Les siluetes es donen en la «xarxa del tangram» (vèrtexs enters, costats a
  *   0°, 45° o 90°), on cada peça girada de 90 en 90 graus té vèrtexs enters:
  *   així tools/resol-tangram.js en pot comprovar la solució. gir (múltiple de
@@ -189,7 +192,101 @@
         return { id: 'Q' + n, n: n, possible: n !== 6, grup: 'T3', peces: TOTES };
     });
 
-    var LLISTA = SILUETES.concat(FRACCIONS, QUADRATS);
+    // T4 · Els 13 polígons convexos que es poden fer amb les set peces (Wang i Hsiung, 1942), a la
+    // xarxa del tangram. Surten d'enumerar els polígons convexos d'àrea 16 amb costats a 0°, 45° o 90° i
+    // quedar-se amb els que tools/resol-tangram.js resol (en són exactament 13: ho comprova el test).
+    var CONVEXOS = [
+        [
+            [0, 0],
+            [0, 4],
+            [-2, 6],
+            [-6, 6],
+        ],
+        [
+            [0, 0],
+            [0, 4],
+            [-3, 7],
+            [-5, 5],
+        ],
+        [
+            [0, 0],
+            [0, 4],
+            [-4, 8],
+            [-4, 4],
+        ],
+        [
+            [0, 0],
+            [0, 6],
+            [-4, 6],
+            [-4, 4],
+        ],
+        [
+            [0, 0],
+            [0, 6],
+            [-1, 7],
+            [-3, 7],
+            [-3, 3],
+        ],
+        [
+            [0, 0],
+            [0, 8],
+            [-4, 4],
+        ],
+        [
+            [0, 0],
+            [1, 1],
+            [1, 5],
+            [-3, 5],
+            [-4, 4],
+        ],
+        [
+            [0, 0],
+            [1, 1],
+            [1, 5],
+            [-1, 7],
+            [-2, 6],
+            [-2, 2],
+        ],
+        [
+            [0, 0],
+            [2, 2],
+            [-2, 6],
+            [-4, 4],
+        ],
+        [
+            [0, 0],
+            [2, 2],
+            [2, 4],
+            [1, 5],
+            [-1, 5],
+            [-3, 3],
+        ],
+        [
+            [0, 0],
+            [2, 2],
+            [2, 4],
+            [0, 6],
+            [-2, 4],
+            [-2, 2],
+        ],
+        [
+            [0, 0],
+            [2, 0],
+            [2, 2],
+            [-1, 5],
+            [-3, 5],
+            [-3, 3],
+        ],
+        [
+            [0, 0],
+            [4, 0],
+            [4, 4],
+            [0, 4],
+        ],
+    ];
+    var COL = [{ id: 'K1', grup: 'T4', peces: TOTES }];
+
+    var LLISTA = SILUETES.concat(FRACCIONS, QUADRATS, COL);
     function troba(id) {
         for (var i = 0; i < LLISTA.length; i++) if (LLISTA[i].id === id) return LLISTA[i];
         return null;
@@ -285,7 +382,7 @@
                             ancoratges.push(q);
                     }
             }
-        } else zona = { x0: 0, y0: 0, x1: 10, y1: 10 };
+        } else zona = { x0: 0, y0: 0, x1: r.grup === 'T4' ? 12 : 10, y1: 10 };
         var alt = Math.max(zona.y1, 9);
         zona.y1 = alt;
         var caixa = { x0: 0, y0: 0, x1: zona.x1 + MAGATZEM, y1: alt };
@@ -375,6 +472,70 @@
         return Math.abs(P.area(h) - area) < 1e-4; // les àrees de debò són múltiples d’1/4
     }
 
+    // ── Polígons convexos (T4) ────────────────────────────────────────────
+    /**
+     * Una empremta del polígon convex que no canvia si es mou, es gira (qualsevol angle) o es reflecteix:
+     * la seqüència de costats i angles, la més petita de totes les maneres de començar-la i recórrer-la.
+     */
+    function signatura(pol) {
+        var h = envolupant(pol);
+        var n = h.length;
+        var costat = function (k) {
+            var a = h[k],
+                b = h[(k + 1) % n];
+            return Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(3);
+        };
+        var angle = function (k) {
+            var a = h[(k + n - 1) % n],
+                b = h[k],
+                c = h[(k + 1) % n];
+            var u = [a[0] - b[0], a[1] - b[1]],
+                w = [c[0] - b[0], c[1] - b[1]];
+            return Math.round(
+                (Math.acos(
+                    Math.max(
+                        -1,
+                        Math.min(1, (u[0] * w[0] + u[1] * w[1]) / (Math.hypot(u[0], u[1]) * Math.hypot(w[0], w[1])))
+                    )
+                ) *
+                    180) /
+                    Math.PI
+            );
+        };
+        var seq = [];
+        for (var k = 0; k < n; k++) seq.push(angle(k) + '/' + costat(k));
+        // al revés: angle del vèrtex k i el costat que hi arriba
+        var rev = [];
+        for (var j = 0; j < n; j++) rev.push(angle((n - j) % n) + '/' + costat((2 * n - j - 1) % n));
+        var millor = null;
+        [seq, rev].forEach(function (q) {
+            for (var i = 0; i < n; i++) {
+                var t = q.slice(i).concat(q.slice(0, i)).join(' ');
+                if (millor === null || t < millor) millor = t;
+            }
+        });
+        return millor;
+    }
+    var SIGNATURES = CONVEXOS.map(signatura);
+
+    /**
+     * Si les peces fan un polígon convex amb les set peces (sense solapaments, sense forats): l'índex
+     * a CONVEXOS (0–12), o -1 si no.
+     */
+    function convex(peces) {
+        if (peces.length !== 7 || P.solapades(peces).length) return -1;
+        var punts = [],
+            area = 0;
+        peces.forEach(function (p) {
+            var v = P.vertexs(p);
+            area += P.area(v);
+            punts = punts.concat(v);
+        });
+        var h = envolupant(punts);
+        if (Math.abs(P.area(h) - area) > 1e-4) return -1;
+        return SIGNATURES.indexOf(signatura(h));
+    }
+
     // ── Fraccions ─────────────────────────────────────────────────────────
     function fraccio(text) {
         var t = String(text || '')
@@ -394,6 +555,9 @@
         SILUETES: SILUETES,
         FRACCIONS: FRACCIONS,
         QUADRATS: QUADRATS,
+        CONVEXOS: CONVEXOS,
+        signatura: signatura,
+        convex: convex,
         LLISTA: LLISTA,
         CLASSES: CLASSES,
         troba: troba,

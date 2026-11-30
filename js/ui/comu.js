@@ -8,7 +8,10 @@
  *   de cada repte), peces:v1:poliominos (col·leccions), peces:v1:taula (taula
  *   lliure), peces:v1:gest (la mà que ensenya el gest, una vegada) i
  *   peces:v1:actual (el darrer repte del tangram obert), peces:v1:regletes (posició
- *   de les regletes de cada repte) i peces:v1:actualregletes (el darrer repte de regletes).
+ *   de les regletes de cada repte), peces:v1:actualregletes (el darrer repte de regletes),
+ *   peces:v1:algebra (posició lògica de les fitxes de cada repte), peces:v1:x (la x
+ *   triada), peces:v1:actualalgebra (el darrer repte de fitxes) i peces:v1:convexos
+ *   (els polígons convexos del tangram trobats, índexs 0–12).
  * ARQUITECTURA: Script clàssic (window.Comu).
  * DEPENDÈNCIES: cap
  * ============================================================================
@@ -24,6 +27,10 @@
         actual: 'peces:v1:actual',
         regletes: 'peces:v1:regletes',
         actualregletes: 'peces:v1:actualregletes',
+        algebra: 'peces:v1:algebra',
+        x: 'peces:v1:x',
+        actualalgebra: 'peces:v1:actualalgebra',
+        convexos: 'peces:v1:convexos',
     };
     function llegeix(clau) {
         try {
