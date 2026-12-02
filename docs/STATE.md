@@ -38,5 +38,13 @@ exists in `step-quiz/operacions` (`step-quiz.net/area-perimetre.html`); a plain 
 - T4 = group «Convexos» (K1) in `tangram.html`: collection of the 13 convex polygons, congruence by hull signature.
 - Every item approved in the review artifact is done. Remaining ideas below.
 
+## 2026-12-02 — student texts reviewed
+- All student texts of `js/ui/textos.js` reviewed by the user sentence by sentence in the editable artifact
+  `https://claude.ai/artifact/HZH4BAbkBxptQveir1rxUb` (collection `edicions`: original + text). 92 sentences changed
+  (11 by the user, the rest proposed in the user's style and accepted or retouched). Style: second person about what
+  the student did («Fet! Has omplert…», «Has cobert 1/8 part…»), short plain sentences, one fact, «per tant»,
+  «Fixa’t que», «Curiositat:»; no colon-chained justifications. Applied by script and checked 169/169.
+- `quadrats.enunciat(n)` is now a lookup with one sentence per n; the shared `quina` question variable is gone.
+
 ## Ideas not done
 - Show one solution, named figurative silhouettes (design them with the solver), more fraction challenges.
